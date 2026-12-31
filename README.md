@@ -1,3 +1,17 @@
+> ### 📚 仓库专题文献与可复现评测套件导航（Repository Index）
+>
+> 本仓库汇集围绕 [`antgroup/YASA-Engine`](https://github.com/antgroup/YASA-Engine) 开展的架构源码解析、横向实机量化基准评测、静态分析技术译文与智能体工具链架构演进提案：
+>
+> | 编号 | 专题类别 | 文档与交付物入口 | 核心内容摘要 |
+> | :---: | :--- | :--- | :--- |
+> | **01** | **引擎源码深度解析** | [`README.md`（本文下方正文）](./README.md) ／ [`articles/01_yasa_uast_symbolic_execution_and_ai_agent_taint_deep_dive.md`](./articles/01_yasa_uast_symbolic_execution_and_ai_agent_taint_deep_dive.md) | 跨语言 UAST 四阶段流水线、TS ESM 导入消解、Python 嵌套装饰器闭包动态合成与真实高危 CVE 静态复现 |
+> | **02** | **三方引擎实机量化横评** | [`articles/02_yasa_vs_semgrep_vs_eslint_js_mcp_benchmark.md`](./articles/02_yasa_vs_semgrep_vs_eslint_js_mcp_benchmark.md) | `YASA v0.3.3` vs `Semgrep OSS v1.190.0` vs `ESLint-Plugin-Security v4.2.1` 在 24 用例 JS/TS & MCP 污点语料库上的实测对比（F1 `0.8750` vs `0.4348` vs `0.6000`） |
+> | **03** | **前沿静态分析技术译文** | [`articles/03_translation_adding_custom_codeql_queries_to_code_scanning.md`](./articles/03_translation_adding_custom_codeql_queries_to_code_scanning.md) | GitHub Security Lab 2026-12-18 官方技术博文《向 GitHub Code Scanning 添加自定义 CodeQL 查询》完整中译本、双语术语表及与 YASA 规则体系对照评注 |
+> | **04** | **YASA 架构演进创新提案** | [`articles/04_proposal_yasa_mcp_contract_and_hybrid_guard_synthesis.md`](./articles/04_proposal_yasa_mcp_contract_and_hybrid_guard_synthesis.md) | 面向 MCP 与多智能体工具链的跨组件 UAST 安全契约（`yasa-tool-contract.json`）自动推导与 SARIF `fixes` 边界守卫合成方案 |
+> | **Bench** | **可复现评测代码与数据** | [`benchmarks/run_js_mcp_benchmark.py`](./benchmarks/run_js_mcp_benchmark.py) ／ [`benchmarks/js_mcp_benchmark_results.json`](./benchmarks/js_mcp_benchmark_results.json) ／ [`benchmarks/js_mcp_corpus/`](./benchmarks/js_mcp_corpus/) | 24 用例（16 TP + 8 TN）JS/TS & MCP 评测集、YASA 规则配置及一键复现实验脚本 |
+
+---
+
 # YASA 引擎架构与源码深度解析：跨语言 UAST 符号执行、嵌套闭包合成与 AI 智能体框架（MCP / Gradio）污点分析实践
 
 > **摘要**：本文从 `antgroup/YASA-Engine`（`v0.3.3`）核心源码出发，系统剖析 YASA 如何基于统一抽象语法树（UAST）与指令级抽象解释（Abstract Interpretation），在免编译（No-Build）条件下实现跨 JavaScript/TypeScript 与 Python 的高精度过程间污点分析。结合笔者向 YASA 社区提交的 6 项核心增强实践（涵盖 TypeScript ESM 跨模块导入消解、JS/Python MCP & FastMCP 框架适配、Gradio 4/5 交互框架适配及 Fastify/Koa 服务端框架适配）与 3 例真实高危 CVE 静态复现实验，本文深入拆解了跨语言 UAST 方言归一化、嵌套装饰器函数闭包动态合成（Closure Synthesis）、事件驱动 Checker 总线及低内存开销性能优化机制，并在文末给出面向新兴 AI 智能体生态的引擎演进建议。

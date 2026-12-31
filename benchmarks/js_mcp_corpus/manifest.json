@@ -1,0 +1,271 @@
+[
+  {
+    "id": "c01_express_helper_cmd_tp",
+    "category": "cat1_express_http",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "CommandExecution",
+    "title": "Express query param across helper module into child_process.exec",
+    "files": [
+      "helper.js",
+      "route.js"
+    ]
+  },
+  {
+    "id": "c02_express_closure_fs_tp",
+    "category": "cat1_express_http",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "FileAccess",
+    "title": "Express query param captured by nested closure into fs.readFile",
+    "files": [
+      "route.js"
+    ]
+  },
+  {
+    "id": "c03_express_destructured_ssrf_tp",
+    "category": "cat1_express_http",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "NetworkEgress",
+    "title": "Express destructured req.body across normalizer into axios.get",
+    "files": [
+      "route.js"
+    ]
+  },
+  {
+    "id": "c04_node_http_multimodule_cmd_tp",
+    "category": "cat1_express_http",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "CommandExecution",
+    "title": "Node HTTP header propagated to separate worker module execSync",
+    "files": [
+      "runner.js",
+      "server.js"
+    ]
+  },
+  {
+    "id": "c05_express_basename_fs_tn",
+    "category": "cat1_express_http",
+    "expected_vulnerable": false,
+    "language": "javascript",
+    "risk_domain": "FileAccess",
+    "title": "Express file lookup sanitized via path.basename under fixed root",
+    "files": [
+      "route.js"
+    ]
+  },
+  {
+    "id": "c06_express_const_cmd_tn",
+    "category": "cat1_express_http",
+    "expected_vulnerable": false,
+    "language": "javascript",
+    "risk_domain": "CommandExecution",
+    "title": "Express route executing strictly constant command strings",
+    "files": [
+      "route.js"
+    ]
+  },
+  {
+    "id": "c07_ts_esm_import_cmd_tp",
+    "category": "cat2_ts_multifile_oop",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "CommandExecution",
+    "title": "TypeScript NodeNext .js import resolving to .ts module into exec",
+    "files": [
+      "controller.ts",
+      "worker.ts"
+    ]
+  },
+  {
+    "id": "c08_ts_class_field_fs_tp",
+    "category": "cat2_ts_multifile_oop",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "FileAccess",
+    "title": "TypeScript service class instance property propagating taint to fs.readFileSync",
+    "files": [
+      "service.ts"
+    ]
+  },
+  {
+    "id": "c09_ts_async_service_ssrf_tp",
+    "category": "cat2_ts_multifile_oop",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "NetworkEgress",
+    "title": "TypeScript typed DTO passed across async service module into fetch",
+    "files": [
+      "client.ts",
+      "handler.ts"
+    ]
+  },
+  {
+    "id": "c10_ts_inheritance_override_cmd_tp",
+    "category": "cat2_ts_multifile_oop",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "CommandExecution",
+    "title": "TypeScript class method chain propagating route param into execSync",
+    "files": [
+      "executor.ts"
+    ]
+  },
+  {
+    "id": "c11_ts_allowlist_guard_cmd_tn",
+    "category": "cat2_ts_multifile_oop",
+    "expected_vulnerable": false,
+    "language": "typescript",
+    "risk_domain": "CommandExecution",
+    "title": "TypeScript strict constant dispatch table without user string concatenation",
+    "files": [
+      "safe_service.ts"
+    ]
+  },
+  {
+    "id": "c12_ts_typed_dto_unrelated_field_tn",
+    "category": "cat2_ts_multifile_oop",
+    "expected_vulnerable": false,
+    "language": "typescript",
+    "risk_domain": "FileAccess",
+    "title": "Field-sensitive DTO where tainted field is unused and constant field enters fs.readFileSync",
+    "files": [
+      "dto_reader.ts"
+    ]
+  },
+  {
+    "id": "c13_mcp_tool_destructured_cmd_tp",
+    "category": "cat3_mcp_agent_tools",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "CommandExecution",
+    "title": "McpServer.tool destructured argument flowing through helper to exec (cf. CVE-2026-0755 pattern)",
+    "files": [
+      "mcp_git_tool.ts"
+    ]
+  },
+  {
+    "id": "c14_mcp_oauth_redirect_exec_tp",
+    "category": "cat3_mcp_agent_tools",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "CommandExecution",
+    "title": "OAuthClientProvider.redirectToAuthorization URL flowing to open launcher (cf. CVE-2025-6514 pattern)",
+    "files": [
+      "oauth_provider.ts"
+    ]
+  },
+  {
+    "id": "c15_mcp_proxy_multifile_ssrf_tp",
+    "category": "cat3_mcp_agent_tools",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "NetworkEgress",
+    "title": "McpServer.registerTool forwarding upstream endpoint across ESM module to fetch (cf. CVE-2025-49596 pattern)",
+    "files": [
+      "mcpProxy.ts",
+      "mcpServer.ts"
+    ]
+  },
+  {
+    "id": "c16_mcp_lowlevel_schema_fs_tp",
+    "category": "cat3_mcp_agent_tools",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "FileAccess",
+    "title": "Low-level Server.setRequestHandler(CallToolRequestSchema) reading arbitrary filePath",
+    "files": [
+      "lowlevel_mcp.js"
+    ]
+  },
+  {
+    "id": "c17_mcp_list_tools_const_tn",
+    "category": "cat3_mcp_agent_tools",
+    "expected_vulnerable": false,
+    "language": "typescript",
+    "risk_domain": "CommandExecution",
+    "title": "ListToolsRequestSchema handler with no untrusted arguments and static command",
+    "files": [
+      "safe_list_mcp.ts"
+    ]
+  },
+  {
+    "id": "c18_mcp_non_sdk_mock_tool_tn",
+    "category": "cat3_mcp_agent_tools",
+    "expected_vulnerable": false,
+    "language": "typescript",
+    "risk_domain": "FileAccess",
+    "title": "Non-MCP local registry object with constant internal filename into fs.readFileSync",
+    "files": [
+      "ui_toolbar.ts"
+    ]
+  },
+  {
+    "id": "c19_promise_chain_cmd_tp",
+    "category": "cat4_branch_async_hof",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "CommandExecution",
+    "title": "Promise.resolve(req.query).then(...) chain into child_process.exec",
+    "files": [
+      "promise_flow.js"
+    ]
+  },
+  {
+    "id": "c20_array_callback_fs_tp",
+    "category": "cat4_branch_async_hof",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "FileAccess",
+    "title": "Higher-order Array.forEach callback propagating req.query path into fs.readFileSync",
+    "files": [
+      "array_flow.js"
+    ]
+  },
+  {
+    "id": "c21_hof_wrapper_ssrf_tp",
+    "category": "cat4_branch_async_hof",
+    "expected_vulnerable": true,
+    "language": "typescript",
+    "risk_domain": "NetworkEgress",
+    "title": "Higher-order function wrapper passing tainted body parameter into axios.get",
+    "files": [
+      "hof_ssrf.ts"
+    ]
+  },
+  {
+    "id": "c22_active_branch_alias_cmd_tp",
+    "category": "cat4_branch_async_hof",
+    "expected_vulnerable": true,
+    "language": "javascript",
+    "risk_domain": "CommandExecution",
+    "title": "Reachable conditional branch assigning tainted input to command variable",
+    "files": [
+      "branch_active.js"
+    ]
+  },
+  {
+    "id": "c23_dead_branch_reassignment_tn",
+    "category": "cat4_branch_async_hof",
+    "expected_vulnerable": false,
+    "language": "javascript",
+    "risk_domain": "CommandExecution",
+    "title": "Tainted variable overwritten by constant literal before sink and dead if(false) branch",
+    "files": [
+      "branch_dead.js"
+    ]
+  },
+  {
+    "id": "c24_callback_sanitized_basename_tn",
+    "category": "cat4_branch_async_hof",
+    "expected_vulnerable": false,
+    "language": "javascript",
+    "risk_domain": "FileAccess",
+    "title": "Higher-order callback invoking path.basename sanitizer prior to fs.readFileSync",
+    "files": [
+      "callback_safe.js"
+    ]
+  }
+]

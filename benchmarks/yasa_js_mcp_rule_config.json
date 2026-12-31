@@ -1,0 +1,531 @@
+[
+  {
+    "checkerIds": [
+      "taint_flow_js_input",
+      "taint_flow_express_input"
+    ],
+    "sources": {
+      "TaintSource": [
+        {
+          "path": "req.query",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "req.params",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "req.body",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "req.headers",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "request.query",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "request.params",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "request.body",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "ctx.query",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        },
+        {
+          "path": "ctx.request.body",
+          "scopeFile": "all",
+          "scopeFunc": "all"
+        }
+      ]
+    },
+    "sanitizers": [
+      {
+        "id": "SAN_BASENAME",
+        "sanitizerType": "FunctionCallSanitizer",
+        "sanitizerScenario": "SANITIZER.FILTER_BY_FUNCTIONCALL",
+        "fsig": "path.basename",
+        "args": [
+          "0"
+        ]
+      },
+      {
+        "id": "SAN_ALLOWLIST",
+        "sanitizerType": "FunctionCallSanitizer",
+        "sanitizerScenario": "SANITIZER.VALIDATE_BY_FUNCTIONCALL",
+        "fsig": "ALLOWED_ACTIONS.includes",
+        "args": [
+          "0"
+        ]
+      }
+    ],
+    "sinks": {
+      "FuncCallTaintSink": [
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "child_process.exec",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "child_process.execSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0",
+            "1"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "child_process.spawn",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "cp.exec",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "cp.execSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "exec",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "execSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "execAsync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "open",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "fs.readFileSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "fs.readFile",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "fs.promises.readFile",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "readFileSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "readFile",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "axios.get",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "axios.post",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "axios",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "fetch",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "http.get",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "checkerIds": [
+      "taint_flow_mcp_js_input"
+    ],
+    "sources": {},
+    "sanitizers": [
+      {
+        "id": "SAN_BASENAME",
+        "sanitizerType": "FunctionCallSanitizer",
+        "sanitizerScenario": "SANITIZER.FILTER_BY_FUNCTIONCALL",
+        "fsig": "path.basename",
+        "args": [
+          "0"
+        ]
+      },
+      {
+        "id": "SAN_ALLOWLIST",
+        "sanitizerType": "FunctionCallSanitizer",
+        "sanitizerScenario": "SANITIZER.VALIDATE_BY_FUNCTIONCALL",
+        "fsig": "ALLOWED_ACTIONS.includes",
+        "args": [
+          "0"
+        ]
+      }
+    ],
+    "sinks": {
+      "FuncCallTaintSink": [
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "child_process.exec",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "child_process.execSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0",
+            "1"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "child_process.spawn",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "cp.exec",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "cp.execSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "exec",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "execSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "execAsync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "CommandExecution",
+          "fsig": "open",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "fs.readFileSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "fs.readFile",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "fs.promises.readFile",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "readFileSync",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "FileAccess",
+          "fsig": "readFile",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "axios.get",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "axios.post",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "axios",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "fetch",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        },
+        {
+          "args": [
+            "0"
+          ],
+          "attribute": "NetworkEgress",
+          "fsig": "http.get",
+          "sanitizerIds": [
+            "SAN_BASENAME",
+            "SAN_ALLOWLIST"
+          ]
+        }
+      ]
+    }
+  }
+]
